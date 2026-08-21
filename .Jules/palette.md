@@ -1,0 +1,3 @@
+## 2025-05-18 - Range Slider Accessibility in Dark Themed Interactive Components
+**Learning:** Native `<input type="range">` elements used in interactive dark-themed comparison matrices often lack appropriate ARIA properties (`aria-label`, `aria-valuenow`, `aria-valuetext`) and custom focus rings (`focus-visible`), leaving keyboard navigation and screen reader users without contextual feedback on what is being adjusted.
+**Action:** Always provide explicit `aria-label`, `aria-valuenow`, `aria-valuetext` along with `focus-visible:ring-2` styling on range inputs so screen reader and keyboard users receive immediate, descriptive state feedback.
