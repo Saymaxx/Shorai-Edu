@@ -55,7 +55,12 @@ export const TransformationSliderSection: React.FC = () => {
             max="100"
             value={sliderValue}
             onChange={(e) => setSliderValue(Number(e.target.value))}
-            className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-shorai-cyan"
+            aria-label="Transformation focus balance between traditional vendor and SHORAI ecosystem"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={sliderValue}
+            aria-valuetext={`${sliderValue}% transformation focus`}
+            className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-shorai-cyan focus-visible:ring-2 focus-visible:ring-shorai-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 focus-visible:outline-none"
           />
 
           <div className="mt-3 text-[11px] text-slate-400 font-mono">
