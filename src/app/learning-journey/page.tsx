@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function LearningJourneyPage() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900 pt-20">
+    <main id="main-content" className="min-h-screen bg-slate-50 text-slate-900 pt-20">
       <Navbar />
       <div className="py-12 bg-gradient-to-b from-indigo-50 to-slate-50 text-center px-4 border-b border-slate-200">
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">

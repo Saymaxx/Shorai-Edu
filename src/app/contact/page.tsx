@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-shorai-dark text-white pt-20">
+    <main id="main-content" className="min-h-screen bg-shorai-dark text-white pt-20">
       <Navbar />
       <div className="py-12 bg-hero-pattern text-center px-4">
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
