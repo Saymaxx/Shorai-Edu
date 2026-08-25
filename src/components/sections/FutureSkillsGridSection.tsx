@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FUTURE_SKILL_DOMAINS, FutureSkillDomain } from "@/data/shoraiData";
 import {
@@ -40,6 +40,20 @@ const iconMap: Record<string, React.ElementType> = {
 
 export const FutureSkillsGridSection: React.FC = () => {
   const [selectedDomain, setSelectedDomain] = useState<FutureSkillDomain | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedDomain(null);
+      }
+    };
+    if (selectedDomain) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedDomain]);
 
   return (
     <section className="py-24 relative overflow-hidden bg-shorai-navy border-t border-white/5">
@@ -105,12 +119,18 @@ export const FutureSkillsGridSection: React.FC = () => {
 
         {/* Domain Detail Modal */}
         {selectedDomain && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-shorai-dark/80 backdrop-blur-md animate-fadeIn">
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-shorai-dark/80 backdrop-blur-md animate-fadeIn"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`domain-modal-title-${selectedDomain.id}`}
+          >
             <div className="glass-panel max-w-2xl w-full rounded-3xl p-6 sm:p-8 border-white/20 relative shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
 
               <button
                 onClick={() => setSelectedDomain(null)}
-                className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+                className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan"
+                aria-label="Close details modal"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -129,7 +149,9 @@ export const FutureSkillsGridSection: React.FC = () => {
                   {React.createElement(iconMap[selectedDomain.iconName] || Bot, { className: "w-8 h-8" })}
                 </div>
                 <div>
-                  <h3 className="text-2xl font-extrabold text-white">{selectedDomain.title}</h3>
+                  <h3 id={`domain-modal-title-${selectedDomain.id}`} className="text-2xl font-extrabold text-white">
+                    {selectedDomain.title}
+                  </h3>
                   <p className="text-xs text-slate-300 mt-1">{selectedDomain.shortDesc}</p>
                 </div>
               </div>
