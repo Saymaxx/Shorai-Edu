@@ -95,6 +95,8 @@ export const Navbar: React.FC = () => {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation-menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -103,7 +105,12 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[65px] bg-shorai-dark/95 backdrop-blur-xl border-b border-white/10 p-6 shadow-2xl transition-all animate-fadeIn">
+        <div
+          id="mobile-navigation-menu"
+          role="region"
+          aria-label="Mobile Navigation"
+          className="lg:hidden fixed inset-x-0 top-[65px] bg-shorai-dark/95 backdrop-blur-xl border-b border-white/10 p-6 shadow-2xl transition-all animate-fadeIn"
+        >
           <div className="flex flex-col space-y-2">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
