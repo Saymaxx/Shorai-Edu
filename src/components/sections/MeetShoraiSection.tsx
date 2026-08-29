@@ -94,7 +94,8 @@ export const MeetShoraiSection: React.FC = () => {
               <button
                 key={key}
                 onClick={() => setActiveTab(key)}
-                className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+                aria-label={`Select ${tab.title}`}
+                className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan ${
                   isActive
                     ? `bg-gradient-to-r ${tab.color} text-white shadow-lg shadow-shorai-cyan/20 scale-105 border border-white/20`
                     : "glass-panel text-slate-300 hover:text-white hover:bg-white/10 border-white/10"

@@ -32,7 +32,8 @@ export const ImplementationRoadmapSection: React.FC = () => {
                 <button
                   key={step.stepNumber}
                   onClick={() => setActiveStepIndex(index)}
-                  className={`flex flex-col items-center p-2.5 rounded-xl transition-all duration-200 shrink-0 ${
+                  aria-label={`Go to step ${step.stepNumber}: ${step.title}`}
+                  className={`flex flex-col items-center p-2.5 rounded-xl transition-all duration-200 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan ${
                     isActive
                       ? "bg-shorai-cyan/20 border border-shorai-cyan/50 text-white shadow-lg shadow-shorai-cyan/10"
                       : isPast
@@ -98,7 +99,8 @@ export const ImplementationRoadmapSection: React.FC = () => {
                 <button
                   disabled={activeStepIndex === 0}
                   onClick={() => setActiveStepIndex((prev) => Math.max(0, prev - 1))}
-                  className="px-4 py-2 rounded-full text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
+                  aria-label="Previous step"
+                  className="px-4 py-2 rounded-full text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan"
                 >
                   ← Previous Step
                 </button>
@@ -110,7 +112,8 @@ export const ImplementationRoadmapSection: React.FC = () => {
                 <button
                   disabled={activeStepIndex === IMPLEMENTATION_ROADMAP.length - 1}
                   onClick={() => setActiveStepIndex((prev) => Math.min(IMPLEMENTATION_ROADMAP.length - 1, prev + 1))}
-                  className="px-4 py-2 rounded-full text-xs font-bold text-white bg-shorai-cyan/20 hover:bg-shorai-cyan/30 disabled:opacity-30 disabled:cursor-not-allowed"
+                  aria-label="Next step"
+                  className="px-4 py-2 rounded-full text-xs font-bold text-white bg-shorai-cyan/20 hover:bg-shorai-cyan/30 disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan"
                 >
                   Next Step →
                 </button>
