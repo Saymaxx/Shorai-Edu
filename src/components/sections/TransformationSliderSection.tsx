@@ -49,17 +49,49 @@ export const TransformationSliderSection: React.FC = () => {
             </span>
           </div>
 
+          <label htmlFor="transformation-slider" className="sr-only">
+            Transformation comparison focus percentage
+          </label>
           <input
+            id="transformation-slider"
             type="range"
             min="0"
             max="100"
             value={sliderValue}
             onChange={(e) => setSliderValue(Number(e.target.value))}
-            className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-shorai-cyan"
+            aria-label="Transformation comparison focus percentage"
+            aria-valuenow={sliderValue}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuetext={`${sliderValue}% Transformation Focus`}
+            className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-shorai-cyan focus-visible:ring-2 focus-visible:ring-shorai-cyan focus-visible:outline-none"
           />
 
-          <div className="mt-3 text-[11px] text-slate-400 font-mono">
-            Drag slider to compare: <span className="text-white font-bold">{sliderValue}% Transformation Focus</span>
+          <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <span>Drag slider or select view:</span>
+            <span className="text-white font-bold">{sliderValue}% Transformation Focus</span>
+          </div>
+
+          <div className="mt-3 flex items-center justify-center gap-2">
+            {[
+              { label: "Traditional", value: 0 },
+              { label: "50 / 50 Compare", value: 50 },
+              { label: "SHORAI 360°", value: 100 },
+            ].map((preset) => (
+              <button
+                key={preset.value}
+                type="button"
+                onClick={() => setSliderValue(preset.value)}
+                className={`px-3 py-1 text-[10px] font-mono font-bold rounded-full border transition-all focus-visible:ring-2 focus-visible:ring-shorai-cyan focus-visible:outline-none ${
+                  sliderValue === preset.value
+                    ? "bg-shorai-cyan/20 text-shorai-cyan border-shorai-cyan/50"
+                    : "bg-white/5 text-slate-400 border-white/10 hover:text-white hover:bg-white/10"
+                }`}
+                aria-pressed={sliderValue === preset.value}
+              >
+                {preset.label}
+              </button>
+            ))}
           </div>
         </div>
 
