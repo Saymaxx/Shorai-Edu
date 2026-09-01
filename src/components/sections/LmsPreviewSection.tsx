@@ -45,12 +45,19 @@ export const LmsPreviewSection: React.FC = () => {
             </div>
 
             {/* Persona Switcher Tabs */}
-            <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-full border border-white/10">
+            <div
+              className="flex items-center gap-1.5 bg-white/5 p-1 rounded-full border border-white/10"
+              role="tablist"
+              aria-label="LMS Persona View Selection"
+            >
               {(["student", "teacher", "principal"] as const).map((persona) => (
                 <button
                   key={persona}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === persona}
                   onClick={() => setActiveTab(persona)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
+                  className={`px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan ${
                     activeTab === persona
                       ? "bg-shorai-cyan text-shorai-dark font-extrabold"
                       : "text-slate-400 hover:text-white"
