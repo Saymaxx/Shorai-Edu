@@ -77,10 +77,18 @@ export const PartnershipRecommenderSection: React.FC = () => {
           subtitle="Answer 4 quick questions about your school's vision and infrastructure to receive an instant recommended partnership roadmap."
         />
 
-        <div className="glass-panel rounded-3xl p-8 sm:p-12 border-white/10 max-w-3xl mx-auto relative overflow-hidden">
+        <div className="glass-panel rounded-3xl p-8 sm:p-12 border-white/10 max-w-3xl mx-auto relative overflow-hidden" aria-live="polite">
 
           {step <= 4 ? (
             <div className="space-y-8">
+
+              {/* Step Progress Bar */}
+              <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden" aria-hidden="true">
+                <div
+                  className="bg-gradient-to-r from-shorai-cyan via-shorai-blue to-shorai-purple h-full transition-all duration-300 ease-out"
+                  style={{ width: `${(step / 4) * 100}%` }}
+                />
+              </div>
 
               {/* Progress Indicator */}
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -111,7 +119,8 @@ export const PartnershipRecommenderSection: React.FC = () => {
                       <button
                         key={opt.id}
                         onClick={() => handleSelect("grades", opt.id)}
-                        className="p-5 rounded-2xl glass-panel border-white/10 hover:border-shorai-cyan/50 hover:bg-shorai-slate/80 text-left transition-all group"
+                        aria-label={`Select ${opt.label}: ${opt.desc}`}
+                        className="p-5 rounded-2xl glass-panel border-white/10 hover:border-shorai-cyan/50 hover:bg-shorai-slate/80 text-left transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan focus-visible:border-shorai-cyan"
                       >
                         <span className="text-sm font-bold text-white group-hover:text-shorai-cyan block">
                           {opt.label}
@@ -138,7 +147,8 @@ export const PartnershipRecommenderSection: React.FC = () => {
                       <button
                         key={opt.id}
                         onClick={() => handleSelect("hasLab", opt.id)}
-                        className="p-5 rounded-2xl glass-panel border-white/10 hover:border-shorai-cyan/50 hover:bg-shorai-slate/80 text-left transition-all group"
+                        aria-label={`Select ${opt.label}: ${opt.desc}`}
+                        className="p-5 rounded-2xl glass-panel border-white/10 hover:border-shorai-cyan/50 hover:bg-shorai-slate/80 text-left transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan focus-visible:border-shorai-cyan"
                       >
                         <span className="text-sm font-bold text-white group-hover:text-shorai-cyan block">
                           {opt.label}
@@ -165,7 +175,8 @@ export const PartnershipRecommenderSection: React.FC = () => {
                       <button
                         key={opt.id}
                         onClick={() => handleSelect("daysNeeded", opt.id)}
-                        className="p-5 rounded-2xl glass-panel border-white/10 hover:border-shorai-cyan/50 hover:bg-shorai-slate/80 text-left transition-all group"
+                        aria-label={`Select ${opt.label}: ${opt.desc}`}
+                        className="p-5 rounded-2xl glass-panel border-white/10 hover:border-shorai-cyan/50 hover:bg-shorai-slate/80 text-left transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan focus-visible:border-shorai-cyan"
                       >
                         <span className="text-sm font-bold text-white group-hover:text-shorai-cyan block">
                           {opt.label}
@@ -192,7 +203,8 @@ export const PartnershipRecommenderSection: React.FC = () => {
                       <button
                         key={opt.id}
                         onClick={() => handleSelect("objective", opt.id)}
-                        className="p-5 rounded-2xl glass-panel border-white/10 hover:border-shorai-cyan/50 hover:bg-shorai-slate/80 text-left transition-all group"
+                        aria-label={`Select ${opt.label}: ${opt.desc}`}
+                        className="p-5 rounded-2xl glass-panel border-white/10 hover:border-shorai-cyan/50 hover:bg-shorai-slate/80 text-left transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan focus-visible:border-shorai-cyan"
                       >
                         <span className="text-sm font-bold text-white group-hover:text-shorai-cyan block">
                           {opt.label}
@@ -217,7 +229,8 @@ export const PartnershipRecommenderSection: React.FC = () => {
 
                 <button
                   onClick={resetWizard}
-                  className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors"
+                  aria-label="Retake questionnaire and restart wizard"
+                  className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan rounded-md px-2 py-1"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Retake Questionnaire</span>
