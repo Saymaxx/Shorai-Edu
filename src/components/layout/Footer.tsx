@@ -119,6 +119,7 @@ export const Footer: React.FC = () => {
                   href={`https://${SEG_ACADEMY_CREDIBILITY.domain}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${SEG_ACADEMY_CREDIBILITY.domain} (opens in a new tab)`}
                   className="hover:text-shorai-cyan transition-colors flex items-center gap-1"
                 >
                   {SEG_ACADEMY_CREDIBILITY.domain}
@@ -160,6 +161,7 @@ export const Footer: React.FC = () => {
               href={`https://${SEG_ACADEMY_CREDIBILITY.domain}`}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="SEG Academy Portal (opens in a new tab)"
               className="hover:text-slate-300 transition-colors"
             >
               SEG Academy Portal
