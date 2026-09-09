@@ -66,6 +66,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={link.name}
                   href={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
                     isActive
                       ? "bg-gradient-to-r from-shorai-cyan/20 to-shorai-purple/20 text-shorai-cyan border border-shorai-cyan/30 shadow-sm"
@@ -111,6 +112,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={link.name}
                   href={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                     isActive
