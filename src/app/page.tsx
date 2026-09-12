@@ -16,7 +16,7 @@ import { EnablersAndCredibilitySection } from "@/components/sections/EnablersAnd
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-shorai-dark text-white selection:bg-shorai-cyan selection:text-shorai-dark">
+    <div className="min-h-screen bg-shorai-dark text-white selection:bg-shorai-cyan selection:text-shorai-dark">
       <Navbar />
       <HeroSection />
       <WhyNowSection />
@@ -32,6 +32,6 @@ export default function Home() {
       <LmsPreviewSection />
       <EnablersAndCredibilitySection />
       <Footer />
-    </main>
+    </div>
   );
 }

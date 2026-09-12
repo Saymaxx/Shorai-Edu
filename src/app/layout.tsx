@@ -70,7 +70,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-shorai-dark text-white font-sans antialiased selection:bg-shorai-cyan selection:text-shorai-dark">
-        {children}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-shorai-cyan focus:text-shorai-dark focus:font-bold focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white transition-all"
+        >
+          Skip to main content
+        </a>
+        <main id="main-content">{children}</main>
       </body>
     </html>
   );
