@@ -42,7 +42,9 @@ export const TransformationSliderSection: React.FC = () => {
         {/* Transformation Control Slider */}
         <div className="glass-panel p-6 rounded-3xl max-w-2xl mx-auto mb-12 border-white/10 text-center">
           <div className="flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider mb-3">
-            <span className="text-slate-400">Traditional Vendor</span>
+            <label htmlFor="transformation-slider" className="text-slate-400 cursor-pointer">
+              Traditional Vendor
+            </label>
             <span className="text-shorai-cyan flex items-center gap-1">
               <Zap className="w-3.5 h-3.5" />
               SHORAI Ecosystem
@@ -50,12 +52,18 @@ export const TransformationSliderSection: React.FC = () => {
           </div>
 
           <input
+            id="transformation-slider"
             type="range"
             min="0"
             max="100"
             value={sliderValue}
             onChange={(e) => setSliderValue(Number(e.target.value))}
-            className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-shorai-cyan"
+            aria-label="Transformation focus percentage"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={sliderValue}
+            aria-valuetext={`${sliderValue}% Transformation Focus`}
+            className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-shorai-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-shorai-navy"
           />
 
           <div className="mt-3 text-[11px] text-slate-400 font-mono">
