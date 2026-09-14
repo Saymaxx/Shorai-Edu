@@ -23,7 +23,7 @@ export const ImplementationRoadmapSection: React.FC = () => {
 
         {/* Horizontal Step Navigation Bar */}
         <div className="glass-panel p-4 rounded-2xl mb-10 border-white/10 overflow-x-auto no-scrollbar">
-          <div className="flex items-center min-w-[700px] justify-between gap-2">
+          <div role="tablist" aria-label="Implementation roadmap steps" className="flex items-center min-w-[700px] justify-between gap-2">
             {IMPLEMENTATION_ROADMAP.map((step, index) => {
               const isActive = index === activeStepIndex;
               const isPast = index < activeStepIndex;
@@ -31,8 +31,11 @@ export const ImplementationRoadmapSection: React.FC = () => {
               return (
                 <button
                   key={step.stepNumber}
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Step ${step.stepNumber}: ${step.title}`}
                   onClick={() => setActiveStepIndex(index)}
-                  className={`flex flex-col items-center p-2.5 rounded-xl transition-all duration-200 shrink-0 ${
+                  className={`flex flex-col items-center p-2.5 rounded-xl transition-all duration-200 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan ${
                     isActive
                       ? "bg-shorai-cyan/20 border border-shorai-cyan/50 text-white shadow-lg shadow-shorai-cyan/10"
                       : isPast
@@ -97,8 +100,9 @@ export const ImplementationRoadmapSection: React.FC = () => {
               <div className="pt-4 flex items-center justify-between border-t border-white/10">
                 <button
                   disabled={activeStepIndex === 0}
+                  aria-label="Go to previous step"
                   onClick={() => setActiveStepIndex((prev) => Math.max(0, prev - 1))}
-                  className="px-4 py-2 rounded-full text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="px-4 py-2 rounded-full text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan"
                 >
                   ← Previous Step
                 </button>
@@ -109,8 +113,9 @@ export const ImplementationRoadmapSection: React.FC = () => {
 
                 <button
                   disabled={activeStepIndex === IMPLEMENTATION_ROADMAP.length - 1}
+                  aria-label="Go to next step"
                   onClick={() => setActiveStepIndex((prev) => Math.min(IMPLEMENTATION_ROADMAP.length - 1, prev + 1))}
-                  className="px-4 py-2 rounded-full text-xs font-bold text-white bg-shorai-cyan/20 hover:bg-shorai-cyan/30 disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="px-4 py-2 rounded-full text-xs font-bold text-white bg-shorai-cyan/20 hover:bg-shorai-cyan/30 disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan"
                 >
                   Next Step →
                 </button>
