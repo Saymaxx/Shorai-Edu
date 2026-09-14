@@ -84,7 +84,7 @@ export const MeetShoraiSection: React.FC = () => {
         />
 
         {/* Layered Ecosystem Selector Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto mb-12">
+        <div role="tablist" aria-label="Ecosystem level selection" className="flex flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto mb-12">
           {(["student", "teacher", "school", "ecosystem"] as const).map((key) => {
             const tab = tabData[key];
             const Icon = tab.icon;
@@ -93,8 +93,11 @@ export const MeetShoraiSection: React.FC = () => {
             return (
               <button
                 key={key}
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Show ${tab.title}`}
                 onClick={() => setActiveTab(key)}
-                className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+                className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan ${
                   isActive
                     ? `bg-gradient-to-r ${tab.color} text-white shadow-lg shadow-shorai-cyan/20 scale-105 border border-white/20`
                     : "glass-panel text-slate-300 hover:text-white hover:bg-white/10 border-white/10"
