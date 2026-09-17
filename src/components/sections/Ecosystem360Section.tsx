@@ -88,6 +88,7 @@ export const Ecosystem360Section: React.FC = () => {
                   key={pillar.id}
                   onClick={() => setActivePillarId(pillar.id)}
                   onMouseEnter={() => setActivePillarId(pillar.id)}
+                  aria-label={`Select ${pillar.title} pillar`}
                   style={{ left: `${x}%`, top: `${y}%` }}
                   className={`absolute -translate-x-1/2 -translate-y-1/2 z-30 flex items-center gap-2 p-2 sm:p-2.5 rounded-2xl transition-all duration-300 ${
                     isActive
