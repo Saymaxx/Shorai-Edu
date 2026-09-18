@@ -55,7 +55,9 @@ export const TransformationSliderSection: React.FC = () => {
             max="100"
             value={sliderValue}
             onChange={(e) => setSliderValue(Number(e.target.value))}
-            className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-shorai-cyan"
+            aria-label="Transformation focus level"
+            aria-valuetext={`${sliderValue}% transformation focus`}
+            className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-shorai-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-shorai-dark"
           />
 
           <div className="mt-3 text-[11px] text-slate-400 font-mono">
