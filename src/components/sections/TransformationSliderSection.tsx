@@ -49,13 +49,18 @@ export const TransformationSliderSection: React.FC = () => {
             </span>
           </div>
 
+          <label htmlFor="transformation-slider" className="sr-only">
+            Transformation level comparison
+          </label>
           <input
+            id="transformation-slider"
             type="range"
             min="0"
             max="100"
             value={sliderValue}
+            aria-valuetext={`${sliderValue}% transformation focus`}
             onChange={(e) => setSliderValue(Number(e.target.value))}
-            className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-shorai-cyan"
+            className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-shorai-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shorai-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-shorai-navy"
           />
 
           <div className="mt-3 text-[11px] text-slate-400 font-mono">
